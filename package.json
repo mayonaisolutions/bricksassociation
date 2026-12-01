@@ -13,6 +13,8 @@
     "@types/node": "^16.18.126",
     "@types/react": "^19.2.16",
     "@types/react-dom": "^19.2.3",
+    "baseline-browser-mapping": "^2.11.41",
+    "caniuse-lite": "^1.0.30001829",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-router-dom": "^7.16.0",
