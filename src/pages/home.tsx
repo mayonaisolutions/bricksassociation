@@ -1,9 +1,14 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { setPageSeo } from '../utils/seo';
 
 export const Home = () => {
     useEffect(() => {
-        document.title = "Home | TamilNadu Flyash Product Manufacturer Association";
+        setPageSeo({
+            title: 'Home | TamilNadu Flyash Product Manufacturer Association',
+            description: 'TamilNadu Flyash Product Manufacturer Association (TNFAPMFRA) — Promoting eco-friendly fly ash bricks, paver blocks, and sustainable construction across Tamil Nadu since 2014.',
+            path: '/'
+        });
     }, []);
 
     return (
@@ -190,7 +195,7 @@ export const Home = () => {
                                 <p className="zone-card-desc">
                                     Encompassing 192 certified manufacturers across Salem, Coimbatore, Erode, Tirupur, Namakkal, Karur, Dindigul & Dharmapuri.
                                 </p>
-                                <Link to="/members?zone=mettur" className="zone-card-btn">
+                                <Link to="/members/mettur" className="zone-card-btn">
                                     <span>Member Details</span>
                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                         <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -212,7 +217,7 @@ export const Home = () => {
                                 <p className="zone-card-desc">
                                     A vibrant hub with 68 association members supplying eco-friendly building blocks across TUTICORIN & southern Tamil Nadu.
                                 </p>
-                                <Link to="/members?zone=TUTICORIN" className="zone-card-btn">
+                                <Link to="/members/tuticorin" className="zone-card-btn">
                                     <span>Member Details</span>
                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                         <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -234,7 +239,7 @@ export const Home = () => {
                                 <p className="zone-card-desc">
                                     Representing 35 certified fly ash brick manufacturing units delivering quality construction products across the Neyveli zone.
                                 </p>
-                                <Link to="/members?zone=neyveli" className="zone-card-btn">
+                                <Link to="/members/neyveli" className="zone-card-btn">
                                     <span>Member Details</span>
                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                         <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -256,7 +261,7 @@ export const Home = () => {
                                 <p className="zone-card-desc">
                                     Featuring 38 verified Fly Ash Bricks manufacturers serving the Chennai and metropolitan capital region.
                                 </p>
-                                <Link to="/members?zone=chennai" className="zone-card-btn">
+                                <Link to="/members/chennai" className="zone-card-btn">
                                     <span>Member Details</span>
                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                         <line x1="5" y1="12" x2="19" y2="12"></line>

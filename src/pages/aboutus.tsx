@@ -1,14 +1,13 @@
 import React, { useEffect } from 'react';
+import { setPageSeo } from '../utils/seo';
 
 export const Aboutus = () => {
     useEffect(() => {
-        document.title = "About Us | TamilNadu Flyash Product Manufacturer Association";
-        
-        // Add or update meta description dynamically
-        const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc) {
-            metaDesc.setAttribute("content", "Learn about the TamilNadu Flyash Product Manufacturer Association, our mission for sustainable building practices, and our commitment to eco-friendly fly ash brick manufacturing.");
-        }
+        setPageSeo({
+            title: 'About Us | TamilNadu Flyash Product Manufacturer Association',
+            description: 'Learn about the TamilNadu Flyash Product Manufacturer Association, our mission for sustainable building practices, and our commitment to eco-friendly fly ash brick manufacturing.',
+            path: '/aboutus'
+        });
     }, []);
 
     return (
@@ -45,11 +44,11 @@ export const Aboutus = () => {
                             </p>
                         </div>
                     </div>
-                    
+
                     <div className="about-image-right">
-                        <img 
-                            src={`${process.env.PUBLIC_URL}/fly_ash_bricks_about.png`} 
-                            alt="Eco-friendly premium fly ash bricks" 
+                        <img
+                            src={`${process.env.PUBLIC_URL}/fly_ash_bricks_about.png`}
+                            alt="Eco-friendly premium fly ash bricks"
                         />
                         <div className="image-badge">Sustainable Foundations</div>
                     </div>
@@ -58,13 +57,13 @@ export const Aboutus = () => {
                 {/* Our Vision & Commitment Section */}
                 <div className="about-container reverse">
                     <div className="about-image-left">
-                        <img 
-                            src={`${process.env.PUBLIC_URL}/eco_building.png`} 
-                            alt="Eco-friendly construction and green building" 
+                        <img
+                            src={`${process.env.PUBLIC_URL}/eco_building.png`}
+                            alt="Eco-friendly construction and green building"
                         />
                         <div className="image-badge">Empowering Sustainable Construction</div>
                     </div>
-                    
+
                     <div className="about-content-right">
                         <h2 className="about-us-heading">Our Vision & Commitment</h2>
                         <div className="about-us-body-text">
@@ -84,7 +83,7 @@ export const Aboutus = () => {
                         <h2>Our Core Objectives</h2>
                         <p>Focusing on environmental advocacy, technical collaboration, and brick manufacturing sector prosperity.</p>
                     </div>
-                    
+
                     <div className="objectives-grid">
                         <div className="objective-card">
                             <div className="card-icon">
@@ -155,4 +154,4 @@ export const Aboutus = () => {
         </div>
     );
 };
-
+

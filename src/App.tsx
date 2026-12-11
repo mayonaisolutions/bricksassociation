@@ -18,6 +18,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/aboutus" element={<Aboutus />} />
         <Route path="/members" element={<Members />} />
+        <Route path="/members/:zone" element={<Members />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/contact-us" element={<Contactus />} />
       </Routes>

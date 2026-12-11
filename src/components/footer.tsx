@@ -77,10 +77,10 @@ export const Footer: React.FC = () => {
           <div className="footer-col">
             <h3>Regional Zones</h3>
             <ul className="footer-links-list">
-              <li><Link to="/members?zone=mettur" className="footer-link" onClick={scrollToTop}>Mettur Zone</Link></li>
-              <li><Link to="/members?zone=neyveli" className="footer-link" onClick={scrollToTop}>Neyveli Zone</Link></li>
-              <li><Link to="/members?zone=chennai" className="footer-link" onClick={scrollToTop}>Chennai Zone</Link></li>
-              <li><Link to="/members?zone=TUTICORIN" className="footer-link" onClick={scrollToTop}>Tuticorin Zone</Link></li>
+              <li><Link to="/members/mettur" className="footer-link" onClick={scrollToTop}>Mettur Zone</Link></li>
+              <li><Link to="/members/neyveli" className="footer-link" onClick={scrollToTop}>Neyveli Zone</Link></li>
+              <li><Link to="/members/chennai" className="footer-link" onClick={scrollToTop}>Chennai Zone</Link></li>
+              <li><Link to="/members/tuticorin" className="footer-link" onClick={scrollToTop}>Tuticorin Zone</Link></li>
             </ul>
           </div>
 

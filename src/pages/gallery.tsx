@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import rawGalleryData from '../data/gallery.json';
 import { getDirectImageUrl } from '../utils/imageUtils';
+import { setPageSeo } from '../utils/seo';
 
 interface GalleryConfig {
     folderUrl?: string;
@@ -15,12 +16,11 @@ export const Gallery: React.FC = () => {
     const [visibleCount, setVisibleCount] = useState<number>(BATCH_SIZE);
 
     useEffect(() => {
-        document.title = "Gallery | TamilNadu Flyash Product Manufacturer Association";
-        
-        const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc) {
-            metaDesc.setAttribute("content", "Explore our full gallery of fly ash brick products and regional manufacturing unit images.");
-        }
+        setPageSeo({
+            title: 'Gallery | TamilNadu Flyash Product Manufacturer Association',
+            description: 'Explore our full gallery of fly ash brick products and regional manufacturing unit images.',
+            path: '/gallery'
+        });
     }, []);
 
     // Extract images list and optional folderUrl from gallery.json configuration

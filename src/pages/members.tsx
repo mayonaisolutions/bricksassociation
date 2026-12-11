@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { MemberCard } from '../components/MemberCard';
 import membersData from '../data/members.json';
+import { setPageSeo } from '../utils/seo';
 
 interface Member {
     s_no: number;
@@ -29,31 +30,51 @@ const getMemberZone = (district?: string, explicitZone?: string): string => {
     return 'METTUR';
 };
 
+const ZONE_SLUG_TO_ID: Record<string, string> = {
+    mettur: 'METTUR',
+    neyveli: 'NEYVELI',
+    chennai: 'CHENNAI',
+    tuticorin: 'TUTICORIN',
+    thoothukudi: 'TUTICORIN'
+};
+
+const ZONE_ID_TO_SLUG: Record<string, string> = {
+    METTUR: 'mettur',
+    NEYVELI: 'neyveli',
+    CHENNAI: 'chennai',
+    TUTICORIN: 'tuticorin'
+};
+
+const ZONES = [
+    { id: 'ALL', label: 'All Zones' },
+    { id: 'METTUR', label: 'Mettur Zone' },
+    { id: 'NEYVELI', label: 'Neyveli Zone' },
+    { id: 'CHENNAI', label: 'Chennai Zone' },
+    { id: 'TUTICORIN', label: 'Tuticorin Zone' }
+];
+
+const MEMBERS_LIST = membersData as Member[];
+
+const ZONE_COUNTS: Record<string, number> = {
+    ALL: MEMBERS_LIST.length,
+    METTUR: MEMBERS_LIST.filter(m => getMemberZone(m.district, m.zone) === 'METTUR').length,
+    NEYVELI: MEMBERS_LIST.filter(m => getMemberZone(m.district, m.zone) === 'NEYVELI').length,
+    CHENNAI: MEMBERS_LIST.filter(m => getMemberZone(m.district, m.zone) === 'CHENNAI').length,
+    TUTICORIN: MEMBERS_LIST.filter(m => getMemberZone(m.district, m.zone) === 'TUTICORIN').length
+};
+
 export const Members = () => {
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedZone, setSelectedZone] = useState('ALL');
     const [selectedDistrict, setSelectedDistrict] = useState('ALL');
     const [filteredMembers, setFilteredMembers] = useState<Member[]>([]);
     const location = useLocation();
+    const navigate = useNavigate();
+    const { zone: zoneRouteParam } = useParams<{ zone?: string }>();
 
-    // 4 Association Zones
-    const zones = [
-        { id: 'ALL', label: 'All Zones' },
-        { id: 'METTUR', label: 'Mettur Zone' },
-        { id: 'NEYVELI', label: 'Neyveli Zone' },
-        { id: 'CHENNAI', label: 'Chennai Zone' },
-        { id: 'TUTICORIN', label: 'Tuticorin Zone' }
-    ];
-
-    // Calculate zone counts
-    const membersList = membersData as Member[];
-    const zoneCounts: Record<string, number> = {
-        ALL: membersList.length,
-        METTUR: membersList.filter(m => getMemberZone(m.district, m.zone) === 'METTUR').length,
-        NEYVELI: membersList.filter(m => getMemberZone(m.district, m.zone) === 'NEYVELI').length,
-        CHENNAI: membersList.filter(m => getMemberZone(m.district, m.zone) === 'CHENNAI').length,
-        TUTICORIN: membersList.filter(m => getMemberZone(m.district, m.zone) === 'TUTICORIN').length
-    };
+    const zones = ZONES;
+    const membersList = MEMBERS_LIST;
+    const zoneCounts = ZONE_COUNTS;
 
     const activeZoneObj = zones.find(z => z.id === selectedZone);
     const zoneShortName = activeZoneObj ? activeZoneObj.label.replace(/\s+Zone$/i, '') : selectedZone;
@@ -88,62 +109,81 @@ export const Members = () => {
         };
     }, [selectedZone, membersList]);
 
-    // Sync state with URL query parameters for deep linking categories
+    // Sync state with route param (/members/:zone) and redirect legacy ?zone= query URLs
     useEffect(() => {
         const params = new URLSearchParams(location.search);
         const zoneParam = params.get('zone');
         const districtParam = params.get('district');
 
         if (zoneParam) {
-            const upper = zoneParam.toUpperCase();
-            if (upper === 'METTUR') {
-                setSelectedZone('METTUR');
-            } else if (upper === 'NEYVELI') {
-                setSelectedZone('NEYVELI');
-            } else if (upper === 'CHENNAI') {
-                setSelectedZone('CHENNAI');
-            } else if (upper === 'TUTICORIN' || upper === 'THOOTHUKUDI') {
-                setSelectedZone('TUTICORIN');
-            } else {
-                // If a district name was passed as zone, detect its zone
-                const matchingMember = membersList.find(
-                    m => (m.district || '').toUpperCase().trim() === upper
-                );
-                if (matchingMember) {
-                    setSelectedZone(getMemberZone(matchingMember.district, matchingMember.zone));
-                    setSelectedDistrict(upper);
-                    return;
-                } else {
-                    setSelectedZone('ALL');
-                }
+            const lowerZone = zoneParam.toLowerCase().trim();
+            const mappedZoneId = ZONE_SLUG_TO_ID[lowerZone];
+            if (mappedZoneId) {
+                const targetSlug = ZONE_ID_TO_SLUG[mappedZoneId];
+                params.delete('zone');
+                const remainingQuery = params.toString();
+                navigate(`/members/${targetSlug}${remainingQuery ? `?${remainingQuery}` : ''}`, { replace: true });
+                return;
             }
+            if (lowerZone === 'all') {
+                params.delete('zone');
+                const remainingQuery = params.toString();
+                navigate(`/members${remainingQuery ? `?${remainingQuery}` : ''}`, { replace: true });
+                return;
+            }
+            // If a district name was passed as zone, detect its zone
+            const upper = zoneParam.toUpperCase().trim();
+            const matchingMember = membersList.find(
+                m => (m.district || '').toUpperCase().trim() === upper
+            );
+            if (matchingMember) {
+                const detectedZone = getMemberZone(matchingMember.district, matchingMember.zone);
+                setSelectedZone(detectedZone);
+                setSelectedDistrict(upper);
+                return;
+            }
+            setSelectedZone('ALL');
+            setSelectedDistrict('ALL');
+            return;
+        }
+
+        const routeZoneId = zoneRouteParam ? ZONE_SLUG_TO_ID[zoneRouteParam.toLowerCase().trim()] : undefined;
+        if (routeZoneId) {
+            setSelectedZone(routeZoneId);
+            setSelectedDistrict(districtParam ? districtParam.toUpperCase().trim() : 'ALL');
+            return;
         }
 
         if (districtParam) {
             const upperDist = districtParam.toUpperCase().trim();
             setSelectedDistrict(upperDist);
-            if (!zoneParam || zoneParam.toUpperCase() === 'ALL') {
-                const matchingMember = membersList.find(
-                    m => (m.district || '').toUpperCase().trim() === upperDist
-                );
-                if (matchingMember) {
-                    setSelectedZone(getMemberZone(matchingMember.district, matchingMember.zone));
-                }
+            const matchingMember = membersList.find(
+                m => (m.district || '').toUpperCase().trim() === upperDist
+            );
+            if (matchingMember) {
+                setSelectedZone(getMemberZone(matchingMember.district, matchingMember.zone));
             }
-        } else if (zoneParam && ['METTUR', 'NEYVELI', 'CHENNAI', 'TUTICORIN', 'THOOTHUKUDI'].includes(zoneParam.toUpperCase())) {
+        } else {
+            setSelectedZone('ALL');
             setSelectedDistrict('ALL');
         }
-    }, [location, membersList]);
+    }, [location.search, zoneRouteParam, membersList, navigate]);
 
     useEffect(() => {
-        document.title = "Members Directory | TamilNadu Flyash Product Manufacturer Association";
+        const activeZone = ZONES.find(z => z.id === selectedZone);
+        const zoneSlug = ZONE_ID_TO_SLUG[selectedZone];
+        const isZonePage = Boolean(zoneSlug && activeZone);
 
-        // Add or update meta description dynamically
-        const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc) {
-            metaDesc.setAttribute("content", "Browse verified fly ash bricks manufacturers and association members across Tamil Nadu zone-wise: Mettur, Neyveli, Chennai, and Tuticorin.");
-        }
-    }, []);
+        setPageSeo({
+            title: isZonePage
+                ? `${activeZone!.label} Members | TamilNadu Flyash Product Manufacturer Association`
+                : 'Members Directory | TamilNadu Flyash Product Manufacturer Association',
+            description: isZonePage
+                ? `Browse verified fly ash bricks manufacturers and association members in ${activeZone!.label}, Tamil Nadu (${ZONE_COUNTS[selectedZone] || 0} members).`
+                : 'Browse verified fly ash bricks manufacturers and association members across Tamil Nadu zone-wise: Mettur, Neyveli, Chennai, and Tuticorin.',
+            path: isZonePage ? `/members/${zoneSlug}` : '/members'
+        });
+    }, [selectedZone]);
 
     // Filter and search logic
     useEffect(() => {
@@ -177,6 +217,8 @@ export const Members = () => {
     const handleZoneSelect = (zoneId: string) => {
         setSelectedZone(zoneId);
         setSelectedDistrict('ALL');
+        const slug = ZONE_ID_TO_SLUG[zoneId];
+        navigate(slug ? `/members/${slug}` : '/members');
     };
 
     return (
@@ -325,7 +367,7 @@ export const Members = () => {
                         </svg>
                         <h3>No Members Found</h3>
                         <p>We couldn't find any members matching your filter or search query. Try clearing your search text or selecting a different zone.</p>
-                        <button className="reset-filters-btn" onClick={() => { setSearchTerm(''); setSelectedZone('ALL'); setSelectedDistrict('ALL'); }}>
+                        <button className="reset-filters-btn" onClick={() => { setSearchTerm(''); setSelectedZone('ALL'); setSelectedDistrict('ALL'); navigate('/members'); }}>
                             Reset All Filters
                         </button>
                     </div>

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import emailjs from '@emailjs/browser';
+import { setPageSeo } from '../utils/seo';
 
 const EMAILJS_SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID || '';
 const EMAILJS_TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID || '';
@@ -7,7 +8,11 @@ const EMAILJS_PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY || '';
 
 export const Contactus = () => {
     useEffect(() => {
-        document.title = "Contact Us | TamilNadu Flyash Product Manufacturer Association";
+        setPageSeo({
+            title: 'Contact Us | TamilNadu Flyash Product Manufacturer Association',
+            description: 'Contact the TamilNadu Flyash Product Manufacturer Association to coordinate fly ash brick supply, grades, and enquiries across Tamil Nadu.',
+            path: '/contact-us'
+        });
     }, []);
 
     const [formData, setFormData] = useState({
