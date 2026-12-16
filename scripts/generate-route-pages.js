@@ -17,49 +17,49 @@ const routes = [
     path: '/aboutus',
     title: 'About Us | TamilNadu Flyash Product Manufacturer Association',
     description:
-      'Learn about the TamilNadu Flyash Product Manufacturer Association, our mission for sustainable building practices, and our commitment to eco-friendly fly ash brick manufacturing.'
+      "Discover TNFAPMFRA, Tamil Nadu's fly ash brick manufacturers association, promoting eco-friendly brick manufacturing and sustainable construction practices."
   },
   {
     path: '/members',
     title: 'Members Directory | TamilNadu Flyash Product Manufacturer Association',
     description:
-      'Browse verified fly ash bricks manufacturers and association members across Tamil Nadu zone-wise: Mettur, Neyveli, Chennai, and Tuticorin.'
+      'Find TNFAPMFRA association members and fly ash brick manufacturers across Tamil Nadu, including Mettur, Chennai, Neyveli and Tuticorin zones.'
   },
   {
     path: '/members/mettur',
-    title: 'Mettur Zone Members | TamilNadu Flyash Product Manufacturer Association',
+    title: 'Fly Ash Brick Manufacturers in Mettur | TNFAPMFRA Members',
     description:
-      'Browse verified fly ash bricks manufacturers and association members in Mettur Zone, Tamil Nadu.'
+      'Find fly ash brick manufacturers in Mettur. Explore TNFAPMFRA members, company details, contact numbers and addresses.'
   },
   {
     path: '/members/tuticorin',
-    title: 'Tuticorin Zone Members | TamilNadu Flyash Product Manufacturer Association',
+    title: 'Fly Ash Brick Manufacturers in Tuticorin Zone | TNFAPMFRA',
     description:
-      'Browse verified fly ash bricks manufacturers and association members in Tuticorin Zone, Tamil Nadu.'
+      'Explore 68 fly ash brick manufacturers in Tuticorin Zone, including Thoothukudi, Madurai, Virudhunagar and Tenkasi, with contact numbers.'
   },
   {
     path: '/members/neyveli',
-    title: 'Neyveli Zone Members | TamilNadu Flyash Product Manufacturer Association',
+    title: 'Fly Ash Brick Manufacturers in Neyveli Zone | TNFAPMFRA',
     description:
-      'Browse verified fly ash bricks manufacturers and association members in Neyveli Zone, Tamil Nadu.'
+      'Find 35 fly ash brick manufacturers in Neyveli Zone, including Trichy, Perambalur and Pudukkottai, with member contact details.'
   },
   {
     path: '/members/chennai',
-    title: 'Chennai Zone Members | TamilNadu Flyash Product Manufacturer Association',
+    title: 'Fly Ash Brick Manufacturers in Chennai Zone | TNFAPMFRA',
     description:
-      'Browse verified fly ash bricks manufacturers and association members in Chennai Zone, Tamil Nadu.'
+      'Find 38 fly ash brick manufacturers in Chennai Zone, covering Kanchipuram, Thiruvallur and Chengalpattu, with member contact details.'
   },
   {
     path: '/gallery',
-    title: 'Gallery | TamilNadu Flyash Product Manufacturer Association',
+    title: 'Fly Ash Brick Manufacturers Association Gallery | TNFAPMFRA',
     description:
-      'Explore our full gallery of fly ash brick products and regional manufacturing unit images.'
+      'Explore the TNFAPMFRA gallery featuring fly ash brick manufacturers, association members and member photographs from across Tamil Nadu.'
   },
   {
     path: '/contact-us',
     title: 'Contact Us | TamilNadu Flyash Product Manufacturer Association',
     description:
-      'Contact the TamilNadu Flyash Product Manufacturer Association to coordinate fly ash brick supply, grades, and enquiries across Tamil Nadu.'
+      'Contact TNFAPMFRA for fly ash brick manufacturer enquiries, association membership information and connections with manufacturers across Tamil Nadu.'
   }
 ];
 

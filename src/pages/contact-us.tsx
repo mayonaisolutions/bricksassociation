@@ -10,7 +10,7 @@ export const Contactus = () => {
     useEffect(() => {
         setPageSeo({
             title: 'Contact Us | TamilNadu Flyash Product Manufacturer Association',
-            description: 'Contact the TamilNadu Flyash Product Manufacturer Association to coordinate fly ash brick supply, grades, and enquiries across Tamil Nadu.',
+            description: 'Contact TNFAPMFRA for fly ash brick manufacturer enquiries, association membership information and connections with manufacturers across Tamil Nadu.',
             path: '/contact-us'
         });
     }, []);
@@ -97,9 +97,9 @@ export const Contactus = () => {
             <div className="contact-hero">
                 <div className="contact-hero-inner">
                     <span className="contact-hero-badge">Get In Touch</span>
-                    <h1>We'd Love to Hear From You</h1>
+                    <h1>Contact Tamil Nadu Fly Ash Product Manufacturer Association</h1>
                     <p className="contact-hero-text">
-                        Have questions about fly ash brick specifications, compressive strength grades, thermal properties, or delivery logistics across Tamil Nadu? Reach out to our association team directly.
+                        Looking to connect with fly ash brick manufacturers across Tamil Nadu? Contact TNFAPMFRA with your project location, brick requirements and quantity. Our team will help you connect with suitable member manufacturers.
                     </p>
                 </div>
             </div>

@@ -5,7 +5,7 @@ export const Aboutus = () => {
     useEffect(() => {
         setPageSeo({
             title: 'About Us | TamilNadu Flyash Product Manufacturer Association',
-            description: 'Learn about the TamilNadu Flyash Product Manufacturer Association, our mission for sustainable building practices, and our commitment to eco-friendly fly ash brick manufacturing.',
+            description: "Discover TNFAPMFRA, Tamil Nadu's fly ash brick manufacturers association, promoting eco-friendly brick manufacturing and sustainable construction practices.",
             path: '/aboutus'
         });
     }, []);
@@ -16,7 +16,7 @@ export const Aboutus = () => {
             <div className="about-us-header">
                 <div className="header-inner-container">
                     <span className="about-us-badge">Who We Are</span>
-                    <h1>Pioneering Sustainable Construction, Brick by Brick</h1>
+                    <h1>About Tamil Nadu Fly Ash Product Manufacturer Association (TNFAPMFRA)</h1>
                     <p className="about-us-text">
                         Welcome to the TamilNadu Flyash Product Manufacturer Association – your gateway to sustainable construction practices and a greener future for Tamil Nadu.
                     </p>

@@ -5,8 +5,8 @@ import { setPageSeo } from '../utils/seo';
 export const Home = () => {
     useEffect(() => {
         setPageSeo({
-            title: 'Home | TamilNadu Flyash Product Manufacturer Association',
-            description: 'TamilNadu Flyash Product Manufacturer Association (TNFAPMFRA) — Promoting eco-friendly fly ash bricks, paver blocks, and sustainable construction across Tamil Nadu since 2014.',
+            title: 'Fly Ash Brick Manufacturers Association in Tamil Nadu | TNFAPMFRA',
+            description: 'TNFAPMFRA connects fly ash brick manufacturers across Tamil Nadu, promoting eco-friendly fly ash bricks and sustainable construction practices.',
             path: '/'
         });
     }, []);
@@ -17,9 +17,9 @@ export const Home = () => {
             <div className="home-hero">
                 <div className="home-hero-inner">
                     <span className="home-hero-badge">Eco-Friendly Construction Solutions</span>
-                    <h1>Building the Future with Premium Eco-Friendly Fly Ash Bricks</h1>
+                    <h1>Fly Ash Brick Manufacturers in Tamil Nadu</h1>
                     <p className="home-hero-text">
-                        Engineered to withstand heavy structural loads, resist weathering, and elevate the durability of any construction. Discover high-quality Fly Ash bricks manufactured with premium standards across Tamil Nadu.
+                        TamilNadu Flyash Product Manufacturer Association (TNFAPMFRA) connects builders, contractors and homeowners with 200+ fly ash brick manufacturers across Tamil Nadu. Explore our member network, find manufacturers in your district and connect with them directly for your construction requirements.
                     </p>
                     <div className="home-hero-ctas">
                         <Link to="/contact-us" className="btn-secondary">Contact Us</Link>

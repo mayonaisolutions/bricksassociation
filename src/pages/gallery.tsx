@@ -17,8 +17,8 @@ export const Gallery: React.FC = () => {
 
     useEffect(() => {
         setPageSeo({
-            title: 'Gallery | TamilNadu Flyash Product Manufacturer Association',
-            description: 'Explore our full gallery of fly ash brick products and regional manufacturing unit images.',
+            title: 'Fly Ash Brick Manufacturers Association Gallery | TNFAPMFRA',
+            description: 'Explore the TNFAPMFRA gallery featuring fly ash brick manufacturers, association members and member photographs from across Tamil Nadu.',
             path: '/gallery'
         });
     }, []);
@@ -83,6 +83,9 @@ export const Gallery: React.FC = () => {
                 <div className="gallery-hero-inner">
                     <span className="gallery-hero-badge">Visual Showcase</span>
                     <h1>Our Gallery</h1>
+                    <p className="gallery-hero-text">
+                        Explore our gallery of fly ash brick manufacturers who are members of TNFAPMFRA, representing different districts and zones across Tamil Nadu.
+                    </p>
                 </div>
             </div>
 
