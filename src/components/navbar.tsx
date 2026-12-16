@@ -75,6 +75,15 @@ export const Navbar: React.FC = () => {
             </li>
             <li>
               <NavLink 
+                to="/blogs" 
+                className={({ isActive }) => `navbar-link ${isActive ? 'active' : ''}`}
+                onClick={closeMenu}
+              >
+                Blogs
+              </NavLink>
+            </li>
+            <li>
+              <NavLink 
                 to="/contact-us" 
                 className={({ isActive }) => `navbar-link ${isActive ? 'active' : ''}`}
                 onClick={closeMenu}

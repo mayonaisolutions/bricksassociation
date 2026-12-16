@@ -69,6 +69,7 @@ export const Footer: React.FC = () => {
               <li><Link to="/aboutus" className="footer-link" onClick={scrollToTop}>About Us</Link></li>
               <li><Link to="/members" className="footer-link" onClick={scrollToTop}>Members Directory</Link></li>
               <li><Link to="/gallery" className="footer-link" onClick={scrollToTop}>Gallery</Link></li>
+              <li><Link to="/blogs" className="footer-link" onClick={scrollToTop}>Blogs &amp; Guides</Link></li>
               <li><Link to="/contact-us" className="footer-link" onClick={scrollToTop}>Contact Us</Link></li>
             </ul>
           </div>
