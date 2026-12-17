@@ -81,7 +81,7 @@ export const BlogDetail: React.FC = () => {
         <div className="blogs-content-container" style={{ paddingTop: '80px', textAlign: 'center' }}>
           <h1>Article Not Found</h1>
           <p style={{ color: '#475569', marginBottom: '24px' }}>
-            The requested blog article is not available yet. Browse our published guides and upcoming topics below.
+            The requested blog article is not available. Browse our published articles below.
           </p>
           <Link to="/blogs" className="btn-primary">
             Back to Blogs
@@ -110,11 +110,7 @@ export const BlogDetail: React.FC = () => {
               <h1 className="blog-banner-title">{post.title}</h1>
               <p className="blog-banner-subtitle">{post.bannerHeadline}</p>
               <div className="blog-banner-meta">
-                <span>By TNFAPMFRA</span>
-                <span>•</span>
-                <span>{post.readTime}</span>
-                <span>•</span>
-                <span>Published {post.publishedDate}</span>
+                <span>{post.publishedDate}</span>
               </div>
             </div>
 
