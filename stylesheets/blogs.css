@@ -102,7 +102,9 @@
 
 /* Featured Article Card */
 .blogs-featured-section {
-  margin-bottom: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
 }
 
 .featured-blog-card {
