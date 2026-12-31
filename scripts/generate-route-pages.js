@@ -96,6 +96,15 @@ const routes = [
       'Technical guides, manufacturing insights, Indian Standards, and sustainable construction resources curated by the Tamil Nadu Fly Ash Product Manufacturer Association (TNFAPMFRA).'
   },
   {
+    path: '/blogs/top-10-benefits-of-using-fly-ash-bricks-in-construction',
+    title: 'Top 10 Benefits of Using Fly Ash Bricks in Construction | TNFAPMFRA',
+    description:
+      'Discover the top 10 benefits of using fly ash bricks in construction, eco-friendly advantages, IS 12894 & IS 16720 standards, and key buying factors from TNFAPMFRA.',
+    h1: 'Top 10 Benefits of Using Fly Ash Bricks in Construction',
+    intro:
+      'In this blog, the Tamil Nadu Fly Ash Product Manufacturer Association (TNFAPMFRA) explains the top 10 advantages of fly ash bricks, their applications and the factors to consider before choosing them.'
+  },
+  {
     path: '/blogs/what-are-fly-ash-bricks-and-how-are-they-made',
     title: 'What Are Fly Ash Bricks and How Are They Made? | TNFAPMFRA',
     description:
